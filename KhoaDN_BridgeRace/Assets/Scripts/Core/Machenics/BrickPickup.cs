@@ -15,13 +15,18 @@ namespace BridgeRace
         private void Awake()
         {
             _col = GetComponent<Collider>();
-            if (_col) _col.isTrigger = true;
+            if (_col)
+                _col.isTrigger = true;
         }
 
         public void OnSpawned()
         {
             _consumed = false;
-            if (_col) { _col.enabled = true; _col.isTrigger = true; }
+            if (_col)
+            {
+                _col.enabled = true;
+                _col.isTrigger = true;
+            }
         }
 
         public void OnDespawned() { }

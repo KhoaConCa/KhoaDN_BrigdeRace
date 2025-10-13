@@ -13,7 +13,7 @@ namespace BridgeRace
         [Header("Stack visuals")]
         [SerializeField] private Transform stackRoot;
         [SerializeField] private GameObject brickPrefab;
-        [SerializeField] private float yStep = 0.16f;
+        [SerializeField] private float yStep = 0.18f;
 
         [Header("Stack anchor")]
         [SerializeField] private Transform model;
@@ -62,8 +62,8 @@ namespace BridgeRace
             {
                 var go = PoolManager.Instance.Spawn(brickPrefab, stackRoot.position, Quaternion.identity, stackRoot);
 
-                go.transform.localPosition  = new Vector3(0f, yStep * _stack.Count, 0f);
-                go.transform.localRotation  = Quaternion.identity;
+                go.transform.localPosition = new Vector3(0f, yStep * _stack.Count, 0f);
+                go.transform.localRotation = Quaternion.identity;
 
                 if (go.TryGetComponent<Collider>(out var col)) col.enabled = false;
 
