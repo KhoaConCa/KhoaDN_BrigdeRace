@@ -7,12 +7,9 @@ namespace BridgeRace
     [DisallowMultipleComponent]
     public class PooledObject : CachedMonoBehaviour
     {
-        [HideInInspector] public int PrefabId;
-        [HideInInspector] public bool IsPooled;
+        [HideInInspector] public int prefabId;
+        [HideInInspector] public bool isPooled;
 
-        /// <summary>
-        /// Tiện ích: thử lấy IPoolable gắn kèm trên object (cache 1 lần).
-        /// </summary>
         private IPoolable _poolable;
 
         public IPoolable Poolable
@@ -25,15 +22,6 @@ namespace BridgeRace
 
                 return _poolable;
             }
-        }
-
-        /// <summary>
-        /// Reset nhẹ một vài thứ nếu cần khi lần đầu Awake (không bắt buộc).
-        /// </summary>
-        protected virtual void Awake()
-        {
-            // CachedMonoBehaviour đã cache Transform an toàn ở CTransform.
-            // Không cần làm gì thêm trừ khi bạn muốn trạng thái mặc định.
         }
     }
 }

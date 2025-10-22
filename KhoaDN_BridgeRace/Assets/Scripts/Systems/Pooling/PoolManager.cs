@@ -72,7 +72,7 @@ namespace BridgeRace
                 go.SetActive(false);
 
                 var po = go.GetComponent<PooledObject>();
-                po.IsPooled = true;
+                po.isPooled = true;
                 stack.Push(go);
             }
         }
@@ -112,7 +112,7 @@ namespace BridgeRace
             }
 
             var po = go.GetComponent<PooledObject>();
-            po.IsPooled = false;
+            po.isPooled = false;
 
             var targetParent = parent != null ? parent : _containers[id];
             po.CTransform.SetParent(targetParent, worldPositionStays: false);
@@ -296,11 +296,11 @@ namespace BridgeRace
             var go = Instantiate(prefab, parent);
             go.name = $"{prefab.name}_Pooled";
 
-            var po = go.GetComponent<BridgeRace.PooledObject>();
-            if (po == null) po = go.AddComponent<BridgeRace.PooledObject>();
+            var po = go.GetComponent<PooledObject>();
+            if (po == null) po = go.AddComponent<PooledObject>();
 
-            po.PrefabId = prefabId;
-            po.IsPooled = false;
+            po.prefabId = prefabId;
+            po.isPooled = false;
 
             return go;
         }
@@ -335,12 +335,12 @@ namespace BridgeRace
                 return;
             }
 
-            int id = po.PrefabId;
+            int id = po.prefabId;
 
             po.Poolable?.OnDespawned();
 
             instance.SetActive(false);
-            po.IsPooled = true;
+            po.isPooled = true;
 
             if (_containers.TryGetValue(id, out var container))
                 po.CTransform.SetParent(container, worldPositionStays: false);

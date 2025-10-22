@@ -58,6 +58,7 @@ public class UIManager : Singleton<UIManager>
         if (IsOpened<T>())
         {
             GetUI<T>().CloseDirectly();
+            Debug.Log("Hi");
         }
     }   
     

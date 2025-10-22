@@ -20,4 +20,15 @@ public class GamePlay : UICanvas
     {
         UIManager.Ins.OpenUI<Setting>();
     }
+
+    public void ResumeButton()
+    {
+        Close(0);
+    }
+
+    public void MainMenuButton()
+    {
+        UIManager.Ins.OpenUI<MianMenu>();
+        Close(0);
+    }
 }

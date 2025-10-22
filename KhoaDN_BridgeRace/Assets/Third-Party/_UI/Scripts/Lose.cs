@@ -11,5 +11,6 @@ public class Lose : UICanvas
     {
         UIManager.Ins.OpenUI<MianMenu>();
         Close(0);
+        BridgeRace.GameManager.Instance.ReturnToMainMenu();
     }
 }
